@@ -1,0 +1,47 @@
+name: Refresh downloadable presentation files
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'index.html'
+      - 'assets/main-presentation.pdf'
+      - 'tools/build_exports.py'
+      - 'tools/render_source_slides.py'
+      - 'tools/build_mobile_single_file.py'
+      - 'tools/requirements.txt'
+      - '.github/workflows/build-presentation-exports.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fonts and export tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install -r tools/requirements.txt
+      - name: Render exact original slides
+        run: python tools/render_source_slides.py
+      - name: Rebuild PDF and Word exports
+        run: python tools/build_exports.py
+      - name: Refresh phone-ready single-file site
+        run: python tools/build_mobile_single_file.py
+      - name: Commit refreshed files
+        run: |
+          if ! git diff --quiet -- assets/presentation.pdf assets/presentation.docx assets/main-slides/ assets/slides-data.js assets/fonts/ mobile-upload/index.html; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add assets/presentation.pdf assets/presentation.docx assets/main-slides/ assets/slides-data.js assets/fonts/ mobile-upload/index.html
+            git commit -m 'Refresh generated presentation exports'
+            git push
+          fi

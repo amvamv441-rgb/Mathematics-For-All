@@ -1,0 +1,4215 @@
+[
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Situating",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Ethics in Mathematics",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": "” as a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Philosophy",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "Mathematics Ethics Education",
+      "c": "#7030a0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 106.0,
+    "runs": [
+     {
+      "t": "Dennis Müller",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 125.9,
+    "runs": [
+     {
+      "t": "RWTH Aachen University, Aachen, Germany",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 145.7,
+    "runs": [
+     {
+      "t": "e-mail: dennis.mueller3@rwth-aachen.de",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.5,
+    "runs": [
+     {
+      "t": "© The Author(s), under ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "exclusive license",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " to Springer Nature ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.3,
+    "runs": [
+     {
+      "t": "Switzerland AG 2024",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 201.1,
+    "runs": [
+     {
+      "t": "P. Ernest (ed.), Ethics and Mathematics Education, Advances ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 216.9,
+    "runs": [
+     {
+      "t": "in Mathematics Education,",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 236.8,
+    "runs": [
+     {
+      "t": "https://doi.org/10.1007/978-3-031-58683-5_5",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Abstract",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": " In this paper, we situate the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "educational movement",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "of “Ethics in Mathematics,” as outlined by the Cambridge ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "University Ethics in Mathematics Project, in the wider area ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "of mathematics ethics education. By focusing on the core ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "message coming out of Ethics in Mathematics, its target ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "group, and educational philosophy, we set it into relation ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "with “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Mathematics for Social Justice",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": "” and Paul Ernest’s ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "recent work on ethics of mathematics. We conclude that, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "although both Ethics in Mathematics and Mathematics for ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "Social Justice appear ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "antagonistic",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " at first glance, they can be ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 228.6,
+    "runs": [
+     {
+      "t": "understood as ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "complementary",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " rather than ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "competing",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 244.4,
+    "runs": [
+     {
+      "t": "educational strategies.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 264.2,
+    "runs": [
+     {
+      "t": "Keywords",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": " Ethics in Mathematics · Mathematics for Social ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 280.0,
+    "runs": [
+     {
+      "t": "Justice · ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Practical ethics",
+      "c": "#c2185b",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Introduction",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 90.2,
+    "runs": [
+     {
+      "t": "Ethics and mathematics are often perceived as two entirely ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 106.0,
+    "runs": [
+     {
+      "t": "different disciplines: one dealing with the questions of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 121.9,
+    "runs": [
+     {
+      "t": "leading a good and moral life and the other dealing with ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "abstract ",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "truths",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "(Ernest, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "2020c). ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "Particularly, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "pure ",
+      "c": "#7030a0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 153.5,
+    "runs": [
+     {
+      "t": "mathematics",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " is often seen as ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethically pure and neutral",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ", ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 169.3,
+    "runs": [
+     {
+      "t": "posing a challenge to those engaging in educational work on ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 185.1,
+    "runs": [
+     {
+      "t": "ethics of mathematics (Ernest, 2020a). Few philosophers ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 201.0,
+    "runs": [
+     {
+      "t": "study the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "making of mathematical knowledge",
+      "c": "#c2185b",
+      "sz": 12.0
+     },
+     {
+      "t": " with a focus ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 216.8,
+    "runs": [
+     {
+      "t": "on ethics (Rittberg, 2020), and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethics courses specifically ",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 232.6,
+    "runs": [
+     {
+      "t": "designed for mathematicians",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " can be found in even fewer ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "universities.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Understandably ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "so: ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Questions ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "about ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "ethics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "mathematics, like all ethical questions, entail ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "explosive ",
+      "c": "#ff0000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "potential",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ". They can be challenging and uncomfortable. ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "Members of the community had a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "first-hand experience",
+      "c": "#7030a0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "when Colin Rittberg spoke about the notion of ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "epistemic ",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "injustice",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " at the second Workshop on Ethics in Mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "in Cambridge",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "1",
+      "c": "#000000",
+      "sz": 7.0
+     },
+     {
+      "t": " (Rittberg et al., 4/3/2019). Building on ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "anecdotal evidence",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ", Rittberg presented the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "case study",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "Olivia Caramello who tried to publish a paper about a ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "theorem whose proof had never been formally published.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": [
+   {
+    "y": 304.9,
+    "runs": [
+     {
+      "t": "1",
+      "c": "#333333",
+      "sz": 5.8
+     },
+     {
+      "t": " The author attended the workshop as president of the Cambridge ",
+      "c": "#333333",
+      "sz": 10.0
+     }
+    ]
+   },
+   {
+    "y": 317.0,
+    "runs": [
+     {
+      "t": "University Ethics in Mathematics Society and as a contributing member ",
+      "c": "#333333",
+      "sz": 10.0
+     }
+    ]
+   },
+   {
+    "y": 329.0,
+    "runs": [
+     {
+      "t": "of the Cambridge University Ethics in Mathematics Project.",
+      "c": "#333333",
+      "sz": 10.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Her publication was initially denied since the result was ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "supposed to be “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "common knowledge",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": "” among a small group ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "of ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "experts",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ". She later on successfully published her work ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "(Rittberg et al., 2018). Some workshop participants familiar ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "with the Caramello case were upset and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "left the room",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " before ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "Rittberg began his talk. Rittberg described these events as a ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "schism",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " in the conference:",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 185.1,
+    "runs": [
+     {
+      "t": "[S]ome mathematicians got quite upset when I gave this case ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 201.0,
+    "runs": [
+     {
+      "t": "study. […] It was a conference that had a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "schism",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " and was by ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 216.8,
+    "runs": [
+     {
+      "t": "far ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "the most exciting conference",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " I ever went to. (Rittberg, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 232.6,
+    "runs": [
+     {
+      "t": "10/25/2021)",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Rittberg’s notion of ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "epistemic injustice",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " does not go ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "unchallenged in the mathematics education literature, and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "some argue in favor of calling it ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "epistemic exclusion",
+      "c": "#c2185b",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "(Baldino & Cabral, 2021), a term which possibly would have ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "led to less ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "controversy",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " among the conference participants. At ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "the conference, Rittberg’s idea of epistemic injustice ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "clashed",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "with a commonly found understanding of mathematics as an ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "object",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " rather than ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "social practice",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ".",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Pitsili-Chatzi (2021) outlined how through different methods ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "of ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "discourse",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": ", these views can be antagonistic when they try ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "to fix a specific meaning of mathematics and its elements of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "proof and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "formality",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ". Rittberg’s presentation critically ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "examined the role of culture, power, and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ideology",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " in pure ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "mathematics and challenged its ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "practitioners",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " directly. ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "However, the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "schism",
+      "c": "#c2185b",
+      "sz": 12.0
+     },
+     {
+      "t": " did not only occur through the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "explosive nature of the topic but also because it set the stage ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "for a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "heated debate",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ": What is the right way to understand the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "ethical issues of mathematics, its teaching, and practice?",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Some leaned toward what we describe as “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Ethics in ",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "Mathematics",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ",” while others proclaimed “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Mathematics for ",
+      "c": "#7030a0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "Social Justice",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": "” as the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "necessary point of view",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": ". In this paper, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "we discuss the relationship between Ethics in Mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "and Mathematics for Social Justice. We first outline three ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "different ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "educational movements",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ": Ethics in Mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "(EiM), as developed by the Cambridge University Ethics in ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "Mathematics Project, Mathematics for Social Justice, and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "Paul Ernest’s recent work",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " on ethics of mathematics.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "After that, we further contrast the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "educational philosophy",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "behind Ethics in Mathematics with that behind Mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "for Social Justice. We conclude that Ethics in Mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "and Mathematics for Social Justice can be seen as ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "complementary",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " rather than ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "competing",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " educational strategies. ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "Since this paper finds its origin in the schism of the 2019 ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "Ethics in Mathematics workshop and tries to highlight some ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "of the key similarities and differences of its major positions, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "we will not discuss many of the other valuable positions on ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "ethics and mathematics, including but not limited to ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 228.6,
+    "runs": [
+     {
+      "t": "D’Ambrosio’s (1998, 2001, 2007a, b, 2010) ground-breaking ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 244.4,
+    "runs": [
+     {
+      "t": "work on ethics and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethnomathematics",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ", and its role in ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 260.2,
+    "runs": [
+     {
+      "t": "curricular development",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " (D’Amborioso and D’Ambrosio, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 276.0,
+    "runs": [
+     {
+      "t": "2013).",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Overview",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 90.2,
+    "runs": [
+     {
+      "t": "Ethics in Mathematics",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 110.0,
+    "runs": [
+     {
+      "t": "The contrast between, at first glance, ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethically neutral",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 125.9,
+    "runs": [
+     {
+      "t": "aesthetically pure",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " mathematical objects and mathematics as ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 141.7,
+    "runs": [
+     {
+      "t": "human activity",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " has again come into focus and is being ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 157.5,
+    "runs": [
+     {
+      "t": "challenged in the small but growing research area called ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 173.3,
+    "runs": [
+     {
+      "t": "“Ethics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 173.3,
+    "runs": [
+     {
+      "t": "in ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 173.3,
+    "runs": [
+     {
+      "t": "Mathematics.” ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 173.3,
+    "runs": [
+     {
+      "t": "Mathematical ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 173.3,
+    "runs": [
+     {
+      "t": "practice ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 173.3,
+    "runs": [
+     {
+      "t": "is ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 189.1,
+    "runs": [
+     {
+      "t": "characterized by ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "remarkable freedom",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ": mathematicians create ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 204.9,
+    "runs": [
+     {
+      "t": "the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "definitions",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " with which they later continue to work.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Even if proofs, understood line by line, are often a stringing ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "together of ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "trivial statements",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " and their consequences, the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "overall construct of the proof",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": ", from its approach to the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "mathematical tools used and its ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "logical structuring",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ", is ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "nevertheless characterized by ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "fundamental freedom",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " (Nickel, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "2005). Above all, mathematical practice is thus ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "a particular ",
+      "c": "#c2185b",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "form of human action",
+      "c": "#c2185b",
+      "sz": 12.0
+     },
+     {
+      "t": ".",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Ethics in Mathematics",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " takes on this idea and presupposes ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "that human actions can never be ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethically neutral",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": ", and hence, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "there are ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethical consequences",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " in every aspect of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "mathematics, from its definitions and theorems to its ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "teaching and its applications, that should be studied and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "taught. In the following, we outline “Ethics in Mathematics” ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "as described by the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Cambridge University Ethics in ",
+      "c": "#7030a0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "Mathematics Society",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " (CUEIMS, 2016) and the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Cambridge ",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "University Ethics in Mathematics Project",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " (CUEiMP, 2018).",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "2",
+      "c": "#000000",
+      "sz": 7.0
+     }
+    ]
+   }
+  ],
+  "foot": [
+   {
+    "y": 304.9,
+    "runs": [
+     {
+      "t": "2",
+      "c": "#333333",
+      "sz": 5.8
+     },
+     {
+      "t": " Other courses and projects have taken on a slightly different position on ",
+      "c": "#333333",
+      "sz": 10.0
+     }
+    ]
+   },
+   {
+    "y": 317.0,
+    "runs": [
+     {
+      "t": "Ethics in Mathematics.",
+      "c": "#333333",
+      "sz": 10.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Four Levels of Ethical Engagement",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 90.2,
+    "runs": [
+     {
+      "t": "Much of the early works on Ethics in Mathematics deal with ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 106.0,
+    "runs": [
+     {
+      "t": "the question of “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Is there ethics in mathematics?",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": "” (Müller, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 121.9,
+    "runs": [
+     {
+      "t": "2018). The mathematician’s possible negative reply to this ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 137.7,
+    "runs": [
+     {
+      "t": "question is taken as a challenge from which Chiodo and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 153.5,
+    "runs": [
+     {
+      "t": "Bursill-Hall (2018) build a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "level-based system",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " for a ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 169.3,
+    "runs": [
+     {
+      "t": "mathematician’s ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethical engagement",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": ":",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 189.1,
+    "runs": [
+     {
+      "t": "– Level 0: Believing there is no ethics in mathematics.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 208.9,
+    "runs": [
+     {
+      "t": "– Level 1: Realizing there are ethical issues inherent in ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 224.8,
+    "runs": [
+     {
+      "t": "mathematics.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 244.6,
+    "runs": [
+     {
+      "t": "– Level 2: Doing something: speaking out to other ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 260.4,
+    "runs": [
+     {
+      "t": "mathematicians.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 280.2,
+    "runs": [
+     {
+      "t": "– Level 3: Taking a seat at the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "tables of power",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": ".",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 300.0,
+    "runs": [
+     {
+      "t": "– Level 4: ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Calling out",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " the bad mathematics of others.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "These different ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "levels of ethical awareness",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " among ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "mathematicians, and bringing academics and students from ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "one level to the next, form the basis of much of the later ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "works in the Cambridge project and its teaching. The ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "ordering of these levels is deeply related to what seem to be ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "fairly common definitions of ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "good and bad mathematics",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ". ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "Mathematicians commonly define “good” mathematics using ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "logical “OR” operator",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ": mathematics is good if it satisfies ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "at least one of N aspects. ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Tao’s reflections",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " on good ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "mathematics are representative of this view. He lists 21 ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 228.6,
+    "runs": [
+     {
+      "t": "different aspects of good mathematics ranging from good ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 244.4,
+    "runs": [
+     {
+      "t": "problem-solving and technique, exposition, taste, and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 260.2,
+    "runs": [
+     {
+      "t": "pedagogy, to deep, strong, and intuitive mathematics (Tao, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 276.0,
+    "runs": [
+     {
+      "t": "2007).",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Mathematics can thus be judged on ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "utilitarian grounds",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " when ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "it helps to build other mathematics and on ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "intrinsic values",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": ", ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "including ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "aesthetics",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": ". Most importantly, however, good ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "mathematics is mostly judged within mathematics, without ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "reference to external ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "societal and ethical factors",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ".",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 153.5,
+    "runs": [
+     {
+      "t": "But while the common notions of good mathematics are ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 169.3,
+    "runs": [
+     {
+      "t": "intra-mathematical",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ", those of bad mathematics often not only ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 185.1,
+    "runs": [
+     {
+      "t": "reference logical mistakes but specifically include negative ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 201.0,
+    "runs": [
+     {
+      "t": "societal and ethical consequences.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "For example, Mouhot outlined a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "typology",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " of bad ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "mathematics that included following a wrong argument, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "building on ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "false axioms",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ", or practicing ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "math-science washing",
+      "c": "#ff0000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "to boost an opinion by making it look more scientific and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "mathematical (Mouhot, 4/4/2019). Through the latter, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "practitioners can give mathematics “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "excessive authority",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "direct it in ways that [can] cause harm and exploit others” ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "(Chiodo & Müller, 2018, p. 6). This leads to a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "first problem",
+      "c": "#c2185b",
+      "sz": 12.0
+     },
+     {
+      "t": ": ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "what mathematicians consider good might only be good ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "from a limited perspective, while it can appear bad by ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 228.6,
+    "runs": [
+     {
+      "t": "changing one’s point of view and by considering ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "extra-",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 244.4,
+    "runs": [
+     {
+      "t": "mathematical consequences",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " and motivational aspects.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Consider, for example, an explicit construction or even ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "hypothetical proof of fast ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "integer factorization",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ". It would ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "undeniably provide deep insight into mathematics, and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "hence, it would correctly be identified as good mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "according to Tao’s definition. However, the societal ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "consequences of it could be ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "deleterious",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " because much of our ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "modern ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "digital security",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " builds on this very problem being ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "hard to solve.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 201.0,
+    "runs": [
+     {
+      "t": "This common definitional approach to good and bad ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 216.8,
+    "runs": [
+     {
+      "t": "mathematics leads to a ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "second related problem",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " for anyone ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 232.6,
+    "runs": [
+     {
+      "t": "considering the ethics of mathematics. It may raise a ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "communicational ",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "barrier",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "between ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "ethicists ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 264.2,
+    "runs": [
+     {
+      "t": "mathematicians.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Our ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "common-sense understanding",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " of good and bad is ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "mutually exclusive",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ": something is either good or bad, but it is ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "not both. However, if you define “good” using the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "logical ",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "“OR” ",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "operator",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "and ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "exclude ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "extra-mathematical ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "consequences and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "motivational aspects",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": ", this implies that the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "definition of “bad”",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " must be “not one of the 21 aspects is ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "satisfied.” But this will likely never be satisfied for correct ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "higher mathematics.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "From an ethics perspective, a much better definition of good ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "mathematics would therefore be split up into “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethically ",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "good",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": "” and “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "mathematically good",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ",” i.e., “mathematics is good ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "if it satisfies at least one of N aspects, and if at the same ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "time, it does not do one of these M ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethically bad aspects",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ".” ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "The ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "standard definitions",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " of bad mathematics do not ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "adequately address this issue. Standing on their own, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "Mouhot’s and Tao’s definitions appear sound at first, but ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "when judged in combination, they are ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "insufficient",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " to talk ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 212.8,
+    "runs": [
+     {
+      "t": "about the ethics of mathematics.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "This proves to be an immense ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "communicative challenge",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " that ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "implicitly finds much attention in Ethics in Mathematics. Its ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "difficulty is a critical aspect of why calling out bad ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "mathematics is identified as the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "highest level of ethical ",
+      "c": "#ff0000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "awareness",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " for mathematicians and why the CUEiMS seminar ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "lectures (CUEIMS, 2016) explicitly address the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "values ",
+      "c": "#00a550",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "embedded",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " in mathematical practice when talking about the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "mathematical community.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 201.0,
+    "runs": [
+     {
+      "t": "A primary ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "desideratum",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " of any work in ethics in mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 216.8,
+    "runs": [
+     {
+      "t": "is currently the lack of data about the mathematical ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 232.6,
+    "runs": [
+     {
+      "t": "community. There are few ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "qualitative studies",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " on research ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 248.4,
+    "runs": [
+     {
+      "t": "mathematics, mathematicians, and their understanding of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 264.2,
+    "runs": [
+     {
+      "t": "ethics.",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Existing studies of research mathematicians are mainly ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "limited to questions about ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "basic philosophical assumptions",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "(Sriraman, 2004), the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "art of doing mathematics",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " (Heintz, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "2000a, b; Kiesow, 2016), including the impact of ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "computational and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "AI-driven maths",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " (Sørensen, 2016; Ebert, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "2016) and about the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "understanding of numbers",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " (Heintz, ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "2007). ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "Existing ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "studies ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "about ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "ethical ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "understanding focus on high school students and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "non-",
+      "c": "#ff0000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "mathematics majors",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": " (Stephan et al., 2021; Dematté, 2021).",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "To the author’s knowledge, questions about the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethical self-",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "understanding",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": " of the discipline are only just starting to be ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "explored through ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "quantitative and qualitative",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": "interview-",
+      "c": "#e69a00",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "based studies",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " and questionnaires (e.g., Buell et al., 2022). ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "Only a little work has gone into why beliefs about the ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "certainty of mathematical knowledge",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " and ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "ethical neutrality",
+      "c": "#ff0000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "seem to be so widespread among students and practitioners ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "alike (Ernest, 2016a).",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ },
+ {
+  "header": [
+   {
+    "y": 39.0,
+    "runs": [
+     {
+      "t": "ORIGINAL TEXT",
+      "c": "#0e7c86",
+      "sz": 13.0
+     }
+    ]
+   }
+  ],
+  "body": [
+   {
+    "y": 70.4,
+    "runs": [
+     {
+      "t": "Recent research has analyzed the ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "public attitudes",
+      "c": "#00a550",
+      "sz": 12.0
+     },
+     {
+      "t": " toward ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 86.2,
+    "runs": [
+     {
+      "t": "other highly mathematical disciplines such as ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "artificial ",
+      "c": "#0070c0",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 102.1,
+    "runs": [
+     {
+      "t": "intelligence",
+      "c": "#0070c0",
+      "sz": 12.0
+     },
+     {
+      "t": ", but even for these fields, further studies about ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 117.9,
+    "runs": [
+     {
+      "t": "expert practitioners’",
+      "c": "#7030a0",
+      "sz": 12.0
+     },
+     {
+      "t": " attitudes toward AI and its ethics are ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 133.7,
+    "runs": [
+     {
+      "t": "still missing (Ikkatai et al., 2022). ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Further research",
+      "c": "#e69a00",
+      "sz": 12.0
+     },
+     {
+      "t": " is ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 149.5,
+    "runs": [
+     {
+      "t": "urgently needed to shed light on the apparently common ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 165.3,
+    "runs": [
+     {
+      "t": "practitioner’s belief that “",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "there is no ethics in mathematics",
+      "c": "#ff0000",
+      "sz": 12.0
+     },
+     {
+      "t": ",” ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 181.1,
+    "runs": [
+     {
+      "t": "which Chiodo and Bursill-Hall (2018) described in the first ",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   },
+   {
+    "y": 197.0,
+    "runs": [
+     {
+      "t": "Ethics in Mathematics ",
+      "c": "#000000",
+      "sz": 12.0
+     },
+     {
+      "t": "Discussion Paper",
+      "c": "#c2185b",
+      "sz": 12.0
+     },
+     {
+      "t": ".",
+      "c": "#000000",
+      "sz": 12.0
+     }
+    ]
+   }
+  ],
+  "foot": []
+ }
+]
