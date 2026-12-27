@@ -73,8 +73,10 @@ def nazanin_cmap():
 
 
 def is_latin_char(c):
-    """ASCII (letters, digits, . - @ / : ...) and anything B Nazanin lacks."""
-    return ord(c) < 128 or ord(c) not in nazanin_cmap()
+    """ASCII letters/digits and anything B Nazanin lacks (dashes, bullets...)."""
+    if c.isascii():
+        return c.isalnum() or ord(c) not in nazanin_cmap()
+    return ord(c) not in nazanin_cmap()
 
 
 def needs_latin(text):
@@ -82,15 +84,81 @@ def needs_latin(text):
     return any(is_latin_char(c) for c in text)
 
 
+def _is_punct(c):
+    return (not c.isalnum()) and (not c.isspace())
+
+
 def split_by_script(text):
-    """Split text into (chunk, use_latin_face) pieces."""
+    """Split text into (chunk, uses_latin_face) pieces.
+
+    Punctuation is attached to its neighbours instead of becoming a run of its
+    own: "(" belongs to "(RWTH)" but stays inside "نویسنده(گان)".  This matters
+    for PowerPoint, where a run made only of brackets gets its glyph mirrored
+    because the paragraph is right-to-left.
+    """
+    cls = [is_latin_char(c) for c in text]
+    n = len(text)
+    for i, c in enumerate(text):
+        if not (_is_punct(c) or c.isspace()):
+            continue
+        if c.isspace():
+            # a space belongs to whatever is on its left (else its right)
+            for j in range(i - 1, -1, -1):
+                if not text[j].isspace() and not _is_punct(text[j]):
+                    cls[i] = cls[j]
+                    break
+            continue
+        left = None
+        for j in range(i - 1, -1, -1):
+            if not _is_punct(text[j]):
+                left = cls[j]
+                break
+        right = None
+        for j in range(i + 1, n):
+            if not _is_punct(text[j]):
+                right = cls[j]
+                break
+        if (left is not None and left) or (right is not None and right):
+            if not (left is False and right is False):
+                cls[i] = True
+
     out = []
-    for ch in text:
-        lat = is_latin_char(ch)
+    for ch, lat in zip(text, cls):
         if out and out[-1][1] == lat:
             out[-1] = (out[-1][0] + ch, lat)
         else:
             out.append((ch, lat))
+    return out
+
+
+_BARE_BRACKETS = set("()[]{}«»‹›")
+
+
+def _absorb_brackets(runs):
+    """Never leave a run that is only a bracket/quote: PowerPoint resolves such
+    a neutral run on its own and can mirror it."""
+    out = []
+    carry = ""
+    for r in runs:
+        text = carry + r["text"]
+        carry = ""
+        stripped = text.strip()
+        if stripped and set(stripped) <= _BARE_BRACKETS and out:
+            out[-1]["text"] += text
+            continue
+        if stripped and set(stripped) <= _BARE_BRACKETS and not out:
+            carry = text
+            continue
+        r = dict(r)
+        r["text"] = text
+        out.append(r)
+    if carry:
+        if out:
+            out[-1]["text"] += carry
+        else:
+            out.append({"text": carry, "size": 12.0, "bold": False,
+                        "color": COLORS["ink"], "hl": None, "sup": False,
+                        "latin": "Times New Roman", "cs": "B Nazanin"})
     return out
 
 
@@ -292,6 +360,20 @@ def blocks_to_paras(blocks, base, rtl, foot=False):
                     "latin": "Times New Roman",
                     "cs": "Times New Roman" if (lat or not rtl) else "B Nazanin",
                 })
+        # merge neighbouring runs that look identical (keeps stray quotes and
+        # brackets out of their own run, where bidi could flip them)
+        merged = []
+        for r in runs:
+            if merged:
+                prev = merged[-1]
+                same = all(prev[k] == r[k] for k in
+                           ("size", "bold", "color", "hl", "sup", "latin", "cs"))
+                if same:
+                    prev["text"] += r["text"]
+                    continue
+            merged.append(dict(r))
+        merged = _absorb_brackets(merged)
+        runs = merged
         if not runs:
             continue
         paras.append({
