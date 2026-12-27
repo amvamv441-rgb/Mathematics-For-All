@@ -146,8 +146,9 @@ def add_text(slide, sh):
 
 def build(slides, out=OUT):
     prs = Presentation()
-    prs.slide_width = Inches(L.SLIDE_W)
-    prs.slide_height = Inches(L.SLIDE_H)
+    # exactly the PowerPoint widescreen preset (16:9)
+    prs.slide_width = Emu(12192000)
+    prs.slide_height = Emu(6858000)
     blank = prs.slide_layouts[6]
 
     scales = []

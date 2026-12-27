@@ -18,7 +18,8 @@ from html.parser import HTMLParser
 
 from fontTools.ttLib import TTFont
 
-SLIDE_W, SLIDE_H = 13.333, 7.5          # 16:9, PowerPoint standard
+SLIDE_W, SLIDE_H = 12192000 / 914400, 6858000 / 914400   # 16:9 standard
+# (= 13.3333 x 7.5 in = 960 x 540 pt = 12192000 x 6858000 EMU)
 
 CARD = (0.22, 0.15, 12.89, 7.20)
 STRIP_W = 0.06
@@ -71,17 +72,21 @@ def nazanin_cmap():
     return set(TTFont("BNazanin.ttf").getBestCmap())
 
 
+def is_latin_char(c):
+    """ASCII (letters, digits, . - @ / : ...) and anything B Nazanin lacks."""
+    return ord(c) < 128 or ord(c) not in nazanin_cmap()
+
+
 def needs_latin(text):
     """True if any character must be drawn with the Latin face."""
-    cmap = nazanin_cmap()
-    return any(ord(c) not in cmap for c in text)
+    return any(is_latin_char(c) for c in text)
 
 
 def split_by_script(text):
     """Split text into (chunk, use_latin_face) pieces."""
     out = []
     for ch in text:
-        lat = ord(ch) not in nazanin_cmap()
+        lat = is_latin_char(ch)
         if out and out[-1][1] == lat:
             out[-1] = (out[-1][0] + ch, lat)
         else:
