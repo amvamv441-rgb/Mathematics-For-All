@@ -1,263 +1,322 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build presentation.docx: the full Persian translation text of the main
-presentation (23 slides, from fa_text.py) in the sample template format
+"""Build presentation.docx: the full Persian translation of the main presentation
+as ONE continuous text, formatted like the uploaded sample
 (Mixed-Blessings-Translation.pdf):
-  - B Nazanin, body 12pt justified RTL, line spacing 1.5
-  - Title centered bold 16pt, section headings bold 13pt right-aligned
-  - Footnotes as small 10pt paragraphs with a line separator after each
-    slide's text (same look as the sample's page footnotes)
-  - Page 6.5 x 9.25 inch, 1 inch margins (matches the sample PDF)
-Highlights (<span class="hl ...">) are rendered as bold black, like the
-sample's monochrome style. Superscript footnote markers are preserved.
+
+  * page 6.5 x 9.25 in, 1 inch margins
+  * B Nazanin, body 12 pt, justified RTL, 1.5 line spacing
+  * title 16 pt bold centred, section headings 13 pt bold
+  * REAL Word footnotes (w:footnoteReference): Word itself puts the separator
+    line and the notes at the BOTTOM OF THE PAGE, auto-numbered 1,2,3,... in
+    order.  There are no manual page breaks and no mid-page separator lines --
+    the translation text runs continuously from the first line to the last.
 """
-import re, sys
+import os
+import re
+import sys
+import zipfile
+from collections import defaultdict, deque
+from shutil import copyfile
+
 sys.path.insert(0, ".")
 from fa_text import FA
 
 from docx import Document
-from docx.shared import Inches, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
-from docx.enum.section import WD_SECTION
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.shared import Inches, Pt
 
 FONT = "B Nazanin"
 OUT = "presentation.docx"
+FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
 
-# ---------- low-level helpers ----------
-def set_run_font(run, size=12, bold=False, superscript=False):
+# Slide 4 has two footnotes both labelled "۱", listed in the opposite order to
+# the body markers.  Map them explicitly so each number lands on the sentence
+# it actually explains.
+SUP_ITEM_OVERRIDE = {4: [1, 0, 2, 3]}
+
+
+# --------------------------------------------------------------------------
+# 1. parse the slide HTML
+# --------------------------------------------------------------------------
+def split_blocks(html):
+    """-> (body_blocks, footnote_items); blocks are (kind, inner_html)."""
+    foot_m = re.search(r'<div class="foot">(.*?)</div>', html, re.S)
+    foot_items = []
+    if foot_m:
+        for p in re.findall(r'<p class="fn">(.*?)</p>', foot_m.group(1), re.S):
+            parts = re.split(r'(?:(?<=\.)\s+|(?<=؛)\s+|^)([۰-۹]+)\s+', p)
+            if parts and parts[0].strip():
+                foot_items.append(("", parts[0].strip()))
+            for i in range(1, len(parts), 2):
+                foot_items.append((parts[i], parts[i + 1].strip()))
+        html = html[:foot_m.start()] + html[foot_m.end():]
+
+    blocks = []
+    for m in re.finditer(r'<(h3|p)(?:\s+class="([^"]*)")?>(.*?)</\1>', html, re.S):
+        tag, cls, inner = m.group(1), (m.group(2) or ""), m.group(3)
+        kind = "h3" if tag == "h3" else {"li": "li", "quote": "quote"}.get(cls, "p")
+        blocks.append((kind, inner))
+    return blocks, foot_items
+
+
+def foot_queue(si, blocks, foot_items):
+    """Footnote texts in the order the <sup> markers appear in the body."""
+    sup_digits = [d for _, inner in blocks
+                  for d in re.findall(r'<sup>([۰-۹]+)</sup>', inner)]
+    if si in SUP_ITEM_OVERRIDE:
+        return [foot_items[i][1] for i in SUP_ITEM_OVERRIDE[si]]
+    by_digit = defaultdict(deque)
+    for digit, text in foot_items:
+        by_digit[digit].append(text)
+    out = []
+    for d in sup_digits:
+        out.append(by_digit[d].popleft() if by_digit[d] else "")
+    return out
+
+
+# --------------------------------------------------------------------------
+# 2. docx helpers
+# --------------------------------------------------------------------------
+def style_run(run, size=12, bold=False):
     run.font.name = FONT
     run.font.size = Pt(size)
     run.bold = bold
-    if superscript:
-        run.font.superscript = True
     rPr = run._element.get_or_add_rPr()
-    rFonts = rPr.find(qn('w:rFonts'))
+    rFonts = rPr.find(qn("w:rFonts"))
     if rFonts is None:
-        rFonts = OxmlElement('w:rFonts')
-        rPr.append(rFonts)
-    for tag in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
+        rFonts = OxmlElement("w:rFonts")
+        rPr.insert(0, rFonts)
+    for tag in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
         rFonts.set(qn(tag), FONT)
-    # complex-script size (Persian)
-    szCs = rPr.find(qn('w:szCs'))
-    if szCs is None:
-        szCs = OxmlElement('w:szCs')
-        rPr.append(szCs)
-    szCs.set(qn('w:val'), str(int(size * 2)))
-    # rtl for Persian runs is set per-run by caller via set_rtl_run
+    szCs = OxmlElement("w:szCs")
+    szCs.set(qn("w:val"), str(int(size * 2)))
+    rPr.append(szCs)
+    rtl = OxmlElement("w:rtl")
+    rtl.set(qn("w:val"), "1")
+    rPr.append(rtl)
     return run
 
-def set_rtl_run(run, rtl=True):
-    rPr = run._element.get_or_add_rPr()
-    rtl_el = rPr.find(qn('w:rtl'))
-    if rtl_el is None:
-        rtl_el = OxmlElement('w:rtl')
-        rPr.append(rtl_el)
-    rtl_el.set(qn('w:val'), '1' if rtl else '0')
 
-def set_paragraph_rtl(p, rtl=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
-    pPr = p._p.get_or_add_pPr()
-    bidi = pPr.find(qn('w:bidi'))
-    if bidi is None:
-        bidi = OxmlElement('w:bidi')
-        pPr.append(bidi)
-    bidi.set(qn('w:val'), '1' if rtl else '0')
-    p.alignment = align
-
-def add_horizontal_line(paragraph):
-    """Add a bottom border (footnote separator line like the sample)."""
-    pPr = paragraph._p.get_or_add_pPr()
-    pBdr = OxmlElement('w:pBdr')
-    bottom = OxmlElement('w:bottom')
-    bottom.set(qn('w:val'), 'single')
-    bottom.set(qn('w:sz'), '6')
-    bottom.set(qn('w:space'), '1')
-    bottom.set(qn('w:color'), '000000')
-    pBdr.append(bottom)
-    pPr.append(pBdr)
-
-def is_rtl_text(s):
-    return any('\u0600' <= ch <= '\u06FF' for ch in s)
-
-# ---------- HTML fragment -> runs ----------
-# FA fragments use: <h3>, <p>, <p class="li">, <p class="quote">,
-# <span class="hl X">, <strong>, <sup>, <div class="foot"><p class="fn">
-TOKEN_RE = re.compile(r'<(/?)(h3|p|span|strong|sup|div)(?:\s[^>]*)?>|([^<]+)')
-
-def parse_blocks(fa_html):
-    """Split one slide's FA html into blocks: (kind, inner_html).
-    kind: 'h3' | 'p' | 'li' | 'quote' | 'foot' (foot inner = list of fn html)
-    """
-    blocks = []
-    # footnotes first (extract whole div)
-    foot_m = re.search(r'<div class="foot">(.*?)</div>', fa_html, re.S)
-    foot_html = ""
-    if foot_m:
-        foot_html = foot_m.group(1)
-        fa_html = fa_html[:foot_m.start()] + fa_html[foot_m.end():]
-    for m in re.finditer(r'<(h3|p)(?:\s+class="([^"]*)")?>(.*?)</\1>', fa_html, re.S):
-        tag, cls, inner = m.group(1), (m.group(2) or ""), m.group(3)
-        if tag == 'h3':
-            blocks.append(('h3', inner))
-        elif cls == 'li':
-            blocks.append(('li', inner))
-        elif cls == 'quote':
-            blocks.append(('quote', inner))
-        else:
-            blocks.append(('p', inner))
-    if foot_html:
-        fns = re.findall(r'<p class="fn">(.*?)</p>', foot_html, re.S)
-        blocks.append(('foot', fns))
-    return blocks
-
-def add_runs(paragraph, inner_html, size=12, base_bold=False):
-    """Add runs from inner HTML (spans/strong/sup/text) to paragraph."""
-    pos = 0
-    # tokenize keeping tags
-    for m in re.finditer(r'<(/?)(span|strong|sup)(?:\s[^>]*)?>|([^<]+)', inner_html):
-        if m.group(3) is not None:
-            text = m.group(3)
-            if text == "":
-                continue
-            run = paragraph.add_run(text)
-            rtl = is_rtl_text(text)
-            set_run_font(run, size=size, bold=base_bold)
-            set_rtl_run(run, rtl)
-        else:
-            closing, tag = m.group(1) == '/', m.group(2)
-            if tag == 'sup' and not closing:
-                # next text token will be superscript: mark via flag
-                # simplest: handle by looking ahead — we set a pending flag
-                # implemented below with explicit state
-                pass
-    # The loop above doesn't track sup/bold state; redo properly:
-    # (clear and rebuild)
-    # NOTE: this function is replaced by add_runs_stateful below.
-    raise RuntimeError("use add_runs_stateful")
-
-def add_runs_stateful(paragraph, inner_html, size=12, base_bold=False):
-    bold = base_bold
-    sup = False
-    # stack for nested spans/strong
-    stack = []
-    for m in re.finditer(r'<(/?)(span|strong|sup)(?:\s[^>]*)?>|([^<]+)', inner_html):
-        if m.group(3) is not None:
-            text = m.group(3)
-            if text == "":
-                continue
-            run = paragraph.add_run(text)
-            rtl = is_rtl_text(text)
-            set_run_font(run, size=size, bold=bold, superscript=sup)
-            set_rtl_run(run, rtl)
-        else:
-            closing, tag = m.group(1) == '/', m.group(2)
-            if tag == 'sup':
-                stack.append(('sup', sup))
-                sup = not closing
-                if closing:
-                    # restore previous
-                    for i in range(len(stack) - 1, -1, -1):
-                        if stack[i][0] == 'sup':
-                            sup = stack[i][1]
-                            stack.pop(i)
-                            break
-            elif tag in ('span', 'strong'):
-                if not closing:
-                    stack.append((tag, bold))
-                    bold = True  # highlights + strong -> bold (sample style)
-                else:
-                    for i in range(len(stack) - 1, -1, -1):
-                        if stack[i][0] == tag:
-                            bold = stack[i][1]
-                            stack.pop(i)
-                            break
-
-# ---------- build document ----------
-doc = Document()
-sec = doc.sections[0]
-# Match sample PDF page: 6.5 x 9.25 inch, 1" margins
-sec.page_width = Inches(6.5)
-sec.page_height = Inches(9.25)
-sec.top_margin = Inches(1)
-sec.bottom_margin = Inches(1)
-sec.left_margin = Inches(1)
-sec.right_margin = Inches(1)
-sec.header_distance = Inches(0.5)
-sec.footer_distance = Inches(0.5)
-
-style = doc.styles['Normal']
-style.font.name = FONT
-style.font.size = Pt(12)
-style.paragraph_format.space_after = Pt(6)
-style.paragraph_format.line_spacing = 1.5
-# complex-script font for Normal style
-rPr = style.element.get_or_add_rPr()
-rFonts = rPr.find(qn('w:rFonts'))
-if rFonts is None:
-    rFonts = OxmlElement('w:rFonts')
-    rPr.append(rFonts)
-for tag in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
-    rFonts.set(qn(tag), FONT)
-
-def new_para(kind='p', size=12, bold=False, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
-             space_before=0, space_after=6, first_line_indent=None,
-             left_indent=None, right_indent=None):
+def make_para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, before=0, after=6, line=1.5,
+              first_indent=None, left=0, right=0):
     p = doc.add_paragraph()
-    set_paragraph_rtl(p, rtl=True, align=align)
+    pPr = p._p.get_or_add_pPr()
+    bidi = OxmlElement("w:bidi")
+    bidi.set(qn("w:val"), "1")
+    pPr.append(bidi)
+    p.alignment = align
     pf = p.paragraph_format
-    pf.space_before = Pt(space_before)
-    pf.space_after = Pt(space_after)
-    pf.line_spacing = 1.5
-    if first_line_indent is not None:
-        pf.first_line_indent = Inches(first_line_indent)
-    if left_indent is not None:
-        pf.left_indent = Inches(left_indent)
-    if right_indent is not None:
-        pf.right_indent = Inches(right_indent)
+    pf.space_before = Pt(before)
+    pf.space_after = Pt(after)
+    pf.line_spacing = line
+    pf.left_indent = Inches(left)
+    pf.right_indent = Inches(right)
+    if first_indent is not None:
+        pf.first_line_indent = Inches(first_indent)
     return p
 
-for si, fa in enumerate(FA):
-    blocks = parse_blocks(fa)
+
+def add_footnote_ref(paragraph, fid):
+    """Real Word footnote reference: auto-numbered, printed at page bottom."""
+    run = paragraph.add_run()
+    rPr = run._element.get_or_add_rPr()
+    rFonts = OxmlElement("w:rFonts")
+    for tag in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rFonts.set(qn(tag), FONT)
+    rPr.append(rFonts)
+    va = OxmlElement("w:vertAlign")
+    va.set(qn("w:val"), "superscript")
+    rPr.append(va)
+    ref = OxmlElement("w:footnoteReference")
+    ref.set(qn("w:id"), str(fid))
+    run._element.append(ref)
+
+
+# --------------------------------------------------------------------------
+# 3. build the document
+# --------------------------------------------------------------------------
+doc = Document()
+sec = doc.sections[0]
+sec.page_width = Inches(6.5)          # same page as the sample
+sec.page_height = Inches(9.25)
+sec.top_margin = sec.bottom_margin = Inches(1)
+sec.left_margin = sec.right_margin = Inches(1)
+
+sectPr = sec._sectPr
+bidi_sec = OxmlElement("w:bidi")      # RTL section
+bidi_sec.set(qn("w:val"), "1")
+sectPr.append(bidi_sec)
+
+normal = doc.styles["Normal"]
+normal.font.name = FONT
+normal.font.size = Pt(12)
+normal.paragraph_format.space_after = Pt(6)
+normal.paragraph_format.line_spacing = 1.5
+rPr = normal.element.get_or_add_rPr()
+rFonts = OxmlElement("w:rFonts")
+for tag in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+    rFonts.set(qn(tag), FONT)
+rPr.append(rFonts)
+
+footnotes = []        # footnote texts, index 1..N
+next_fid = [1]
+
+
+def emit_inline(paragraph, inner_html, fq, size=12, base_bold=False):
+    """Write inline HTML into the paragraph; <sup> becomes a real footnote."""
+    bold = base_bold
+    depth = 0
+    pending_sup = False
+    for m in re.finditer(r'<(/?)(span|strong|sup)(?:\s[^>]*)?>|([^<]+)', inner_html):
+        if m.group(3) is not None:
+            text = m.group(3)
+            if pending_sup:                     # the marker digit itself
+                pending_sup = False
+                text_for_note = fq.pop(0) if fq else ""
+                fid = next_fid[0]
+                next_fid[0] += 1
+                footnotes.append(text_for_note)
+                add_footnote_ref(paragraph, fid)
+                continue
+            if text:
+                style_run(paragraph.add_run(text), size=size, bold=bold)
+        else:
+            closing, tag = m.group(1) == "/", m.group(2)
+            if tag == "sup":
+                pending_sup = not closing
+            elif tag in ("span", "strong"):
+                if not closing:
+                    depth += 1
+                    bold = True
+                else:
+                    depth = max(0, depth - 1)
+                    if depth == 0:
+                        bold = base_bold
+
+
+for si, slide_html in enumerate(FA, 1):
+    blocks, foot_items = split_blocks(slide_html)
+    fq = foot_queue(si, blocks, foot_items)
+
     for bi, (kind, inner) in enumerate(blocks):
-        if kind == 'h3':
-            p = new_para(align=WD_ALIGN_PARAGRAPH.RIGHT, space_before=12, space_after=6)
-            add_runs_stateful(p, inner, size=13, base_bold=True)
-        elif kind == 'li':
-            p = new_para(align=WD_ALIGN_PARAGRAPH.RIGHT, space_before=0, space_after=2,
-                         right_indent=0.25)
-            add_runs_stateful(p, inner, size=12)
-        elif kind == 'quote':
-            p = new_para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=4, space_after=6,
-                         right_indent=0.4, left_indent=0.2)
-            add_runs_stateful(p, inner, size=12)
-        elif kind == 'foot':
-            # separator line paragraph (empty, with bottom border) like sample
-            sep = doc.add_paragraph()
-            sep.paragraph_format.space_before = Pt(8)
-            sep.paragraph_format.space_after = Pt(4)
-            add_horizontal_line(sep)
-            for fn in inner:
-                p = new_para(align=WD_ALIGN_PARAGRAPH.RIGHT, space_before=0, space_after=2)
-                add_runs_stateful(p, fn, size=10)
-        else:  # 'p'
-            # Slide 1 title block: first paragraph centered bold 16
-            if si == 0 and bi == 0:
-                p = new_para(align=WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=12)
-                add_runs_stateful(p, inner, size=16, base_bold=True)
-            elif si == 0 and bi in (1, 2):
-                # author / affiliation centered
-                p = new_para(align=WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=4)
-                add_runs_stateful(p, inner, size=12, base_bold=(bi == 1))
-            elif si == 0 and bi in (3, 6):
-                # email / DOI centered, smaller
-                p = new_para(align=WD_ALIGN_PARAGRAPH.CENTER, space_before=0, space_after=4)
-                add_runs_stateful(p, inner, size=10)
-            else:
-                p = new_para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=6)
-                add_runs_stateful(p, inner, size=12)
+        if si == 1 and bi == 0:                        # article title
+            p = make_para(WD_ALIGN_PARAGRAPH.CENTER, before=10, after=14, line=1.4)
+            emit_inline(p, inner, fq, size=16, base_bold=True)
+
+        elif si == 1 and bi == 1:                      # author
+            p = make_para(WD_ALIGN_PARAGRAPH.CENTER, after=2, line=1.3)
+            emit_inline(p, inner, fq, size=12, base_bold=True)
+
+        elif si == 1 and bi == 2:                      # affiliation
+            p = make_para(WD_ALIGN_PARAGRAPH.CENTER, after=2, line=1.3)
+            emit_inline(p, inner, fq, size=12)
+
+        elif si == 1 and bi in (3, 4, 5, 6):           # e-mail, ©, book, DOI
+            p = make_para(WD_ALIGN_PARAGRAPH.CENTER, after=2, line=1.25)
+            emit_inline(p, inner, fq, size=10)
+            if bi == 6:
+                p.paragraph_format.space_after = Pt(16)
+
+        elif kind == "h3":
+            p = make_para(WD_ALIGN_PARAGRAPH.RIGHT, before=14, after=6, line=1.3)
+            emit_inline(p, inner, fq, size=13, base_bold=True)
+
+        elif kind == "li":
+            p = make_para(WD_ALIGN_PARAGRAPH.RIGHT, after=3, line=1.4, right=0.3)
+            emit_inline(p, inner, fq, size=12)
+
+        elif kind == "quote":
+            p = make_para(WD_ALIGN_PARAGRAPH.JUSTIFY, before=4, after=8,
+                          line=1.4, right=0.45, left=0.2)
+            emit_inline(p, inner, fq, size=12)
+
+        else:                                          # body paragraph
+            first = None if si == 2 else 0.22
+            p = make_para(WD_ALIGN_PARAGRAPH.JUSTIFY, after=6, line=1.5,
+                          first_indent=first)
+            emit_inline(p, inner, fq, size=12)
 
 doc.core_properties.title = "موقعیت‌یابی «اخلاق در ریاضیات» — متن کامل ترجمه"
 doc.core_properties.subject = "Persian translation of the main presentation (23 slides)"
+doc.core_properties.author = "Dennis Müller — Persian translation"
 doc.save(OUT)
-print(f"Saved {OUT} from {len(FA)} slides")
+print(f"{OUT}: {len(doc.paragraphs)} paragraphs, {len(footnotes)} footnotes")
+
+# --------------------------------------------------------------------------
+# 4. add the footnote part (python-docx has no footnote API)
+# --------------------------------------------------------------------------
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+
+def esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def fn_run(text):
+    return ('<w:r><w:rPr><w:rFonts w:ascii="B Nazanin" w:hAnsi="B Nazanin" '
+            'w:cs="B Nazanin"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:rtl/>'
+            '</w:rPr><w:t xml:space="preserve">' + esc(text) + '</w:t></w:r>')
+
+
+parts = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+         f'<w:footnotes {W}>',
+         '<w:footnote w:type="separator" w:id="-1"><w:p><w:pPr>'
+         '<w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+         '<w:r><w:separator/></w:r></w:p></w:footnote>',
+         '<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:pPr>'
+         '<w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+         '<w:r><w:continuationSeparator/></w:r></w:p></w:footnote>']
+
+for i, text in enumerate(footnotes, 1):
+    parts.append(
+        f'<w:footnote w:id="{i}"><w:p><w:pPr><w:bidi/>'
+        '<w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/>'
+        '<w:jc w:val="right"/></w:pPr>'
+        '<w:r><w:rPr><w:rFonts w:ascii="B Nazanin" w:cs="B Nazanin"/>'
+        '<w:sz w:val="20"/><w:szCs w:val="20"/><w:vertAlign w:val="superscript"/>'
+        '</w:rPr><w:footnoteRef/></w:r>'
+        + fn_run("\u00a0" + text) +
+        '</w:p></w:footnote>')
+parts.append("</w:footnotes>")
+footnotes_xml = "".join(parts)
+
+tmp = OUT + ".tmp"
+copyfile(OUT, tmp)
+zin = zipfile.ZipFile(tmp)
+zout = zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED)
+
+CT = "[Content_Types].xml"
+RELS = "word/_rels/document.xml.rels"
+FN = "word/footnotes.xml"
+FN_CT = ("application/vnd.openxmlformats-officedocument"
+         ".wordprocessingml.footnotes+xml")
+
+for item in zin.infolist():
+    data = zin.read(item.filename)
+    if item.filename == CT:
+        s = data.decode("utf-8")
+        if FN not in s:
+            s = s.replace("</Types>",
+                          f'<Override PartName="/{FN}" ContentType="{FN_CT}"/></Types>')
+        data = s.encode("utf-8")
+    elif item.filename == RELS:
+        s = data.decode("utf-8")
+        if "footnotes.xml" not in s:
+            ids = [int(x) for x in re.findall(r'Id="rId(\d+)"', s)]
+            rid = max(ids or [0]) + 1
+            s = s.replace(
+                "</Relationships>",
+                f'<Relationship Id="rId{rid}" Type="http://schemas.openxmlformats.org'
+                f'/officeDocument/2006/relationships/footnotes" '
+                f'Target="footnotes.xml"/></Relationships>')
+        data = s.encode("utf-8")
+    zout.writestr(item, data)
+
+zout.writestr(FN, footnotes_xml.encode("utf-8"))
+zout.close()
+zin.close()
+os.remove(tmp)
+print(f"footnote part added: {FN} ({len(footnotes)} notes)")
