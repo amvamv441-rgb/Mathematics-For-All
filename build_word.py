@@ -5,7 +5,7 @@ as ONE continuous text, formatted like the uploaded sample
 (Mixed-Blessings-Translation.pdf):
 
   * page 6.5 x 9.25 in, 1 inch margins
-  * B Nazanin, body 12 pt, justified RTL, 1.5 line spacing
+  * B Nazanin, body 12 pt, right-aligned RTL, 1.5 line spacing
   * title 16 pt bold centred, section headings 13 pt bold
   * REAL Word footnotes (w:footnoteReference): Word itself puts the separator
     line and the notes at the BOTTOM OF THE PAGE, auto-numbered 1,2,3,... in
@@ -100,7 +100,7 @@ def style_run(run, size=12, bold=False):
     return run
 
 
-def make_para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, before=0, after=6, line=1.5,
+def make_para(align=WD_ALIGN_PARAGRAPH.RIGHT, before=0, after=6, line=1.5,
               first_indent=None, left=0, right=0):
     p = doc.add_paragraph()
     pPr = p._p.get_or_add_pPr()
@@ -149,6 +149,20 @@ sectPr = sec._sectPr
 bidi_sec = OxmlElement("w:bidi")      # RTL section
 bidi_sec.set(qn("w:val"), "1")
 sectPr.append(bidi_sec)
+
+# footnote numbering: restart at 1 on EVERY PAGE (not one running count for the
+# whole document), notes printed at the bottom of the page.
+footnotePr = OxmlElement("w:footnotePr")
+for tag, val in (("w:pos", "pageBottom"), ("w:numFmt", "decimal"),
+                 ("w:numStart", "1"), ("w:numRestart", "eachPage")):
+    el = OxmlElement(tag)
+    el.set(qn("w:val"), val)
+    footnotePr.append(el)
+for fid in ("-1", "0"):              # separator / continuation separator
+    el = OxmlElement("w:footnote")
+    el.set(qn("w:id"), fid)
+    footnotePr.append(el)
+sectPr.insert(0, footnotePr)
 
 normal = doc.styles["Normal"]
 normal.font.name = FONT
@@ -229,13 +243,13 @@ for si, slide_html in enumerate(FA, 1):
             emit_inline(p, inner, fq, size=12)
 
         elif kind == "quote":
-            p = make_para(WD_ALIGN_PARAGRAPH.JUSTIFY, before=4, after=8,
+            p = make_para(WD_ALIGN_PARAGRAPH.RIGHT, before=4, after=8,
                           line=1.4, right=0.45, left=0.2)
             emit_inline(p, inner, fq, size=12)
 
         else:                                          # body paragraph
             first = None if si == 2 else 0.22
-            p = make_para(WD_ALIGN_PARAGRAPH.JUSTIFY, after=6, line=1.5,
+            p = make_para(WD_ALIGN_PARAGRAPH.RIGHT, after=6, line=1.5,
                           first_indent=first)
             emit_inline(p, inner, fq, size=12)
 
@@ -273,7 +287,9 @@ parts = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
 for i, text in enumerate(footnotes, 1):
     parts.append(
         f'<w:footnote w:id="{i}"><w:p><w:pPr><w:bidi/>'
+        '<w:adjustRightInd w:val="0"/><w:snapToGrid w:val="0"/>'
         '<w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/>'
+        '<w:ind w:left="0" w:right="0" w:firstLine="0"/>'
         '<w:jc w:val="right"/></w:pPr>'
         '<w:r><w:rPr><w:rFonts w:ascii="B Nazanin" w:cs="B Nazanin"/>'
         '<w:sz w:val="20"/><w:szCs w:val="20"/><w:vertAlign w:val="superscript"/>'
