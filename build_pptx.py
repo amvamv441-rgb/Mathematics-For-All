@@ -27,6 +27,13 @@ from lxml import etree
 OUT = "main-presentation.pptx"
 ALIGN = {"l": PP_ALIGN.LEFT, "r": PP_ALIGN.RIGHT, "c": PP_ALIGN.CENTER}
 
+# PowerPoint renders brackets inside a Persian (complex-script) run literally
+# and does not mirror them, so "(...)" comes out looking like ")...(".
+# Mirroring the stored characters makes the deck show the parentheses the same
+# way the website does.  Latin runs are left untouched: inside "(RWTH)" the
+# brackets are already in the right order.
+MIRROR = str.maketrans("()[]{}", ")(][}{")
+
 
 def rgb(h):
     return RGBColor.from_string(h)
@@ -139,7 +146,10 @@ def add_text(slide, sh):
         pPr.set("indent", "0")
         for r in para["runs"]:
             run = p.add_run()
-            run.text = r["text"]
+            text = r["text"]
+            if r.get("cs") == "B Nazanin":
+                text = text.translate(MIRROR)
+            run.text = text
             style_run(run, r)
     return box
 
