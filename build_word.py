@@ -32,104 +32,108 @@ FONT = "B Nazanin"
 OUT = "presentation.docx"
 FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
 
-# Slide 4 has two footnotes both labelled "۱", listed in the opposite order to
-# the body markers.  Map them explicitly so each number lands on the sentence
-# it actually explains.
-SUP_ITEM_OVERRIDE = {4: [1, 0, 2, 3]}
+# (no per-slide footnote overrides: every footnote in the Word file is one of
+#  the acronym notes defined in WORD_RULES, numbered in appearance order)
 
 
 
 
 # --------------------------------------------------------------------------
-# 0. Word-only clean-up: the Persian body must not contain any Latin word.
-#    Every English term / acronym moves to a footnote, which spells it out in
-#    full; the body keeps only the Persian wording.
 # --------------------------------------------------------------------------
-# (slide, old, new) -- applied to the slide HTML before parsing
-BODY_EDITS = [
-    # --- slide 1: university acronym, e-mail, publisher, DOI ---------------
-    (1, "دانشگاه آخن (RWTH)<sup>۲</sup>", "دانشگاه آخن<sup>۲</sup>"),
-    (1, "<p>رایانامه: dennis.mueller3@rwth-aachen.de</p>",
-        "<p>رایانامه‌ی نویسنده<sup>۳</sup></p>"),
-    (1, "شرکت Springer Nature Switzerland AG 2024",
-        "شرکت انتشاراتی اشپرینگر نیچر سوئیس آگ<sup>۴</sup>، ۲۰۲۴"),
-    (1, "<p>https://doi.org/10.1007/978-3-031-58683-5_5</p>",
-        "<p>نشانی دیجیتال مقاله<sup>۵</sup></p>"),
-    # --- slide 8 ------------------------------------------------------------
-    (8, "اخلاق در ریاضیات (EiM)", "اخلاق در ریاضیات<sup>۳</sup>"),
-    # --- slide 12 -----------------------------------------------------------
-    (12, "(CUEIMS، ۲۰۱۶)", "<sup>۳</sup>، ۲۰۱۶"),
-    (12, "(CUEiMP، ۲۰۱۸)", "<sup>۴</sup>، ۲۰۱۸"),
-    # --- slide 14 -----------------------------------------------------------
-    (14, "یکی از N جنبه را", "یکی از ن جنبه<sup>۳</sup> را"),
-    # --- slide 16 -----------------------------------------------------------
-    (16, "<sup>۳</sup> (math-science washing)", "<sup>۳</sup>"),
-    # --- slide 19 -----------------------------------------------------------
-    (19, "یکی از N جنبه را", "یکی از ن جنبه را"),
-    (19, "این M <span class=\"hl rose\">", "این م <span class=\"hl rose\">"),
-    # --- slide 20 -----------------------------------------------------------
-    (20, "سمینار CUEiMS (CUEIMS، ۲۰۱۶)",
-         "سمینار انجمن اخلاق در ریاضیات دانشگاه کمبریج<sup>۳</sup>، ۲۰۱۶"),
-]
-
-# footnote texts that get rewritten (old -> new, whole <p class="fn"> body)
-FN_REWRITES = {
-    (1, "۲ RWTH: مخفف نام آلمانی «دانشگاه فنی راین-وستفالی آخن»؛ مخفف به همین صورت در متن حفظ شده است."):
-        "۲ RWTH (Rheinisch-Westfälische Technische Hochschule Aachen): نام کامل آلمانی «دانشگاه فنی راین-وستفالی آخن».",
-    (16, "۳ شست‌وشوی علمی-ریاضی: همانند «سبزشویی» (greenwashing)؛ یعنی ظاهری علمی و ریاضی دادن به یک دیدگاه برای قابل‌اعتمادتر جلوه دادن آن."):
-        "۳ math-science washing: شست‌وشوی علمی-ریاضی؛ همانند «سبزشویی» (greenwashing)، یعنی ظاهری علمی و ریاضی دادن به یک دیدگاه برای قابل‌اعتمادتر جلوه دادن آن.",
-    (19, "۱ N شمار جنبه‌های «ریاضیاتی خوب» (مانند ۲۱ جنبه‌ی تائو) و M شمار جنبه‌های «اخلاقاً بد» است."):
-        "۱ N: شمار جنبه‌های «ریاضیاتی خوب» (مانند ۲۱ جنبه‌ی تائو) و M: شمار جنبه‌های «اخلاقاً بد»؛ در متن با حروف فارسی «ن» و «م» آمده‌اند.",
-}
-
-# brand-new footnotes appended to the slide's footnote block
-NEW_FNS = {
+# 0. Word-only clean-up:
+#    (a) the Persian body must not contain any Latin word -- the Persian
+#        wording stays, the English term disappears from the running text;
+#    (b) footnotes contain *only* the spelled-out English form of the
+#        acronym/symbol -- no Persian words, no explanations;
+#    (c) so every glossary footnote of the source deck is deleted together
+#        with its reference mark.
+# --------------------------------------------------------------------------
+# slide -> [(old_html, new_html, footnote_text_or_None), ...]
+WORD_RULES = {
     1: [
-        "۳ dennis.mueller3@rwth-aachen.de: رایانامه‌ی نویسنده.",
-        "۴ Springer Nature Switzerland AG: نام کامل ناشر (انتشارات اشپرینگر نیچر سوئیس آگ).",
-        "۵ https://doi.org/10.1007/978-3-031-58683-5_5: نشانی دیجیتال (DOI) مقاله.",
+        ("دانشگاه آخن (RWTH)<sup>۲</sup>",
+         "دانشگاه آخن<sup>۱</sup>",
+         "RWTH: Rheinisch-Westfälische Technische Hochschule Aachen"),
+        ("<p>رایانامه: dennis.mueller3@rwth-aachen.de</p>",
+         "<p>رایانامه‌ی نویسنده<sup>۲</sup></p>",
+         "dennis.mueller3@rwth-aachen.de"),
+        ("شرکت Springer Nature Switzerland AG 2024",
+         "شرکت انتشاراتی اشپرینگر نیچر سوئیس آگ<sup>۳</sup>، ۲۰۲۴",
+         "Springer Nature Switzerland AG"),
+        ("<p>https://doi.org/10.1007/978-3-031-58683-5_5</p>",
+         "<p>نشانی دیجیتال مقاله<sup>۴</sup></p>",
+         "https://doi.org/10.1007/978-3-031-58683-5_5"),
     ],
     8: [
-        "۳ EiM (Ethics in Mathematics): مخفف انگلیسی «اخلاق در ریاضیات».",
+        ("اخلاق در ریاضیات (EiM)",
+         "اخلاق در ریاضیات<sup>۱</sup>",
+         "EiM: Ethics in Mathematics"),
     ],
     12: [
-        "۳ CUEIMS (Cambridge University Ethics in Mathematics Society): انجمن اخلاق در ریاضیات دانشگاه کمبریج.",
-        "۴ CUEiMP (Cambridge University Ethics in Mathematics Project): پروژه‌ی اخلاق در ریاضیات دانشگاه کمبریج.",
+        ("(CUEIMS، ۲۰۱۶)",
+         "<sup>۱</sup>، ۲۰۱۶",
+         "CUEIMS: Cambridge University Ethics in Mathematics Society"),
+        ("(CUEiMP، ۲۰۱۸)",
+         "<sup>۲</sup>، ۲۰۱۸",
+         "CUEiMP: Cambridge University Ethics in Mathematics Project"),
     ],
     14: [
-        "۳ N: شمار جنبه‌های «ریاضیاتی خوب»؛ در متن با حرف فارسی «ن» نشان داده شده است.",
+        ("یکی از N جنبه را",
+         "یکی از ن جنبه را",
+         None),
+    ],
+    16: [
+        ("<sup>۳</sup> (math-science washing)",
+         "<sup>۱</sup>",
+         "math-science washing"),
+    ],
+    19: [
+        ("یکی از N جنبه را", "یکی از ن جنبه را", None),
+        ('این M <span class="hl rose">', 'این م <span class="hl rose">', None),
+        ('<span class="hl rose">جنبه‌ی اخلاقاً بد</span><sup>۱</sup>',
+         '<span class="hl rose">جنبه‌ی اخلاقاً بد</span><sup>۱</sup>',
+         "N, M"),
     ],
     20: [
-        "۳ CUEiMS (Cambridge University Ethics in Mathematics Seminar): سمینار اخلاق در ریاضیات دانشگاه کمبریج.",
+        ("سمینار CUEiMS (CUEIMS، ۲۰۱۶)",
+         "سمینار انجمن اخلاق در ریاضیات دانشگاه کمبریج<sup>۱</sup>، ۲۰۱۶",
+         "CUEiMS: Cambridge University Ethics in Mathematics Seminar"),
     ],
 }
 
 
 def clean_for_word(slide_no, html):
-    """Move every English word out of the Persian body and into a footnote."""
-    for sl, old, new in BODY_EDITS:
-        if sl != slide_no:
-            continue
-        if old not in html:
-            raise SystemExit(f"slide {slide_no}: pattern not found -> {old[:40]!r}")
-        html = html.replace(old, new)
+    """Persian-only body + English-only, acronym-only footnotes."""
+    # (c) drop every source footnote, then (b) rebuild only the acronym ones
+    html = re.sub(r'<div class="foot">.*?</div>', '', html, flags=re.S)
 
-    for (sl, old), new in FN_REWRITES.items():
-        if sl != slide_no:
-            continue
+    fns = []
+    for old, new, fn in WORD_RULES.get(slide_no, []):
         if old not in html:
-            raise SystemExit(f"slide {slide_no}: footnote not found -> {old[:40]!r}")
-        html = html.replace(old, new)
+            raise SystemExit(f"slide {slide_no}: pattern not found -> {old[:45]!r}")
+        # keep the *new* marks safe from the leftover-mark sweep below
+        html = html.replace(
+            old,
+            new.replace("<sup>", "\x00").replace("</sup>", "\x01"),
+            1)
+        if fn is not None:
+            fns.append(fn)
 
-    extra = NEW_FNS.get(slide_no)
-    if extra:
-        fns = "".join(f'<p class="fn">{t}</p>' for t in extra)
-        if '<div class="foot">' in html:
-            i = html.rindex("</div>")
-            html = html[:i] + fns + html[i:]
-        else:
-            html = html + f'<div class="foot">{fns}</div>'
+    # any leftover reference mark of a deleted glossary footnote
+    html = re.sub(r'<sup>[۰-۹0-9]+</sup>', '', html)
+    html = html.replace("\x00", "<sup>").replace("\x01", "</sup>")
+
+    body_marks = len(re.findall(r'<sup>[۰-۹]+</sup>', html))
+    if body_marks != len(fns):
+        raise SystemExit(
+            f"slide {slide_no}: {body_marks} marks but {len(fns)} footnotes")
+
+    if fns:
+        html += '<div class="foot">' + "".join(
+            f'<p class="fn">{FA_DIGITS[i + 1]} {t}</p>'
+            for i, t in enumerate(fns)) + '</div>'
     return html
+
 
 
 # --------------------------------------------------------------------------
@@ -160,8 +164,6 @@ def foot_queue(si, blocks, foot_items):
     """Footnote texts in the order the <sup> markers appear in the body."""
     sup_digits = [d for _, inner in blocks
                   for d in re.findall(r'<sup>([۰-۹]+)</sup>', inner)]
-    if si in SUP_ITEM_OVERRIDE:
-        return [foot_items[i][1] for i in SUP_ITEM_OVERRIDE[si]]
     by_digit = defaultdict(deque)
     for digit, text in foot_items:
         by_digit[digit].append(text)
