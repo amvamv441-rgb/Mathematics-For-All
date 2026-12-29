@@ -28,7 +28,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
 
-FONT = "B Nazanin"
+FONT = "B Nazanin"          # Persian (complex-script) face
+LATIN_FONT = "Times New Roman"   # Latin face for the English footnotes
+FA_RE = re.compile(r"[\u0600-\u06FF]")   # Persian/Arabic letters
 OUT = "presentation.docx"
 FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
 
@@ -79,8 +81,8 @@ WORD_RULES = {
     ],
     14: [
         ("یکی از N جنبه را",
-         "یکی از ن جنبه را",
-         None),
+         "یکی از ن جنبه<sup>۱</sup> را",
+         "N"),
     ],
     16: [
         ("<sup>۳</sup> (math-science washing)",
@@ -190,9 +192,10 @@ def style_run(run, size=12, bold=False):
     szCs = OxmlElement("w:szCs")
     szCs.set(qn("w:val"), str(int(size * 2)))
     rPr.append(szCs)
-    rtl = OxmlElement("w:rtl")
-    rtl.set(qn("w:val"), "1")
-    rPr.append(rtl)
+    if FA_RE.search(run.text):          # Persian text -> RTL run
+        rtl = OxmlElement("w:rtl")
+        rtl.set(qn("w:val"), "1")
+        rPr.append(rtl)
     return run
 
 
@@ -366,8 +369,12 @@ def esc(t):
 
 
 def fn_run(text):
-    return ('<w:r><w:rPr><w:rFonts w:ascii="B Nazanin" w:hAnsi="B Nazanin" '
-            'w:cs="B Nazanin"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:rtl/>'
+    """One footnote run.  Latin-only text must stay LTR, otherwise Word lays
+    it out right-to-left and every Latin word comes out mirrored."""
+    rtl = "" if not FA_RE.search(text) else "\n            <w:rtl/>"
+    return ('<w:r><w:rPr><w:rFonts w:ascii="' + LATIN_FONT + '" '
+            'w:hAnsi="' + LATIN_FONT + '" w:cs="' + LATIN_FONT + '"/>'
+            '<w:sz w:val="20"/><w:szCs w:val="20"/>' + rtl +
             '</w:rPr><w:t xml:space="preserve">' + esc(text) + '</w:t></w:r>')
 
 
@@ -381,8 +388,12 @@ parts = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
          '<w:r><w:continuationSeparator/></w:r></w:p></w:footnote>']
 
 for i, text in enumerate(footnotes, 1):
+    # A Latin-only note must NOT be an RTL paragraph: with <w:bidi/> Word lays
+    # the words out right-to-left (the line comes out mirror-imaged), and a
+    # run-level <w:rtl/> reverses the letters inside each word as well.
+    bidi = "" if not FA_RE.search(text) else "<w:bidi/>"
     parts.append(
-        f'<w:footnote w:id="{i}"><w:p><w:pPr><w:bidi/>'
+        f'<w:footnote w:id="{i}"><w:p><w:pPr>' + bidi +
         '<w:adjustRightInd w:val="0"/><w:snapToGrid w:val="0"/>'
         '<w:spacing w:before="0" w:after="20" w:line="240" w:lineRule="auto"/>'
         '<w:ind w:left="0" w:right="0" w:firstLine="0"/>'
