@@ -38,6 +38,100 @@ FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹"
 SUP_ITEM_OVERRIDE = {4: [1, 0, 2, 3]}
 
 
+
+
+# --------------------------------------------------------------------------
+# 0. Word-only clean-up: the Persian body must not contain any Latin word.
+#    Every English term / acronym moves to a footnote, which spells it out in
+#    full; the body keeps only the Persian wording.
+# --------------------------------------------------------------------------
+# (slide, old, new) -- applied to the slide HTML before parsing
+BODY_EDITS = [
+    # --- slide 1: university acronym, e-mail, publisher, DOI ---------------
+    (1, "دانشگاه آخن (RWTH)<sup>۲</sup>", "دانشگاه آخن<sup>۲</sup>"),
+    (1, "<p>رایانامه: dennis.mueller3@rwth-aachen.de</p>",
+        "<p>رایانامه‌ی نویسنده<sup>۳</sup></p>"),
+    (1, "شرکت Springer Nature Switzerland AG 2024",
+        "شرکت انتشاراتی اشپرینگر نیچر سوئیس آگ<sup>۴</sup>، ۲۰۲۴"),
+    (1, "<p>https://doi.org/10.1007/978-3-031-58683-5_5</p>",
+        "<p>نشانی دیجیتال مقاله<sup>۵</sup></p>"),
+    # --- slide 8 ------------------------------------------------------------
+    (8, "اخلاق در ریاضیات (EiM)", "اخلاق در ریاضیات<sup>۳</sup>"),
+    # --- slide 12 -----------------------------------------------------------
+    (12, "(CUEIMS، ۲۰۱۶)", "<sup>۳</sup>، ۲۰۱۶"),
+    (12, "(CUEiMP، ۲۰۱۸)", "<sup>۴</sup>، ۲۰۱۸"),
+    # --- slide 14 -----------------------------------------------------------
+    (14, "یکی از N جنبه را", "یکی از ن جنبه<sup>۳</sup> را"),
+    # --- slide 16 -----------------------------------------------------------
+    (16, "<sup>۳</sup> (math-science washing)", "<sup>۳</sup>"),
+    # --- slide 19 -----------------------------------------------------------
+    (19, "یکی از N جنبه را", "یکی از ن جنبه را"),
+    (19, "این M <span class=\"hl rose\">", "این م <span class=\"hl rose\">"),
+    # --- slide 20 -----------------------------------------------------------
+    (20, "سمینار CUEiMS (CUEIMS، ۲۰۱۶)",
+         "سمینار انجمن اخلاق در ریاضیات دانشگاه کمبریج<sup>۳</sup>، ۲۰۱۶"),
+]
+
+# footnote texts that get rewritten (old -> new, whole <p class="fn"> body)
+FN_REWRITES = {
+    (1, "۲ RWTH: مخفف نام آلمانی «دانشگاه فنی راین-وستفالی آخن»؛ مخفف به همین صورت در متن حفظ شده است."):
+        "۲ RWTH (Rheinisch-Westfälische Technische Hochschule Aachen): نام کامل آلمانی «دانشگاه فنی راین-وستفالی آخن».",
+    (16, "۳ شست‌وشوی علمی-ریاضی: همانند «سبزشویی» (greenwashing)؛ یعنی ظاهری علمی و ریاضی دادن به یک دیدگاه برای قابل‌اعتمادتر جلوه دادن آن."):
+        "۳ math-science washing: شست‌وشوی علمی-ریاضی؛ همانند «سبزشویی» (greenwashing)، یعنی ظاهری علمی و ریاضی دادن به یک دیدگاه برای قابل‌اعتمادتر جلوه دادن آن.",
+    (19, "۱ N شمار جنبه‌های «ریاضیاتی خوب» (مانند ۲۱ جنبه‌ی تائو) و M شمار جنبه‌های «اخلاقاً بد» است."):
+        "۱ N: شمار جنبه‌های «ریاضیاتی خوب» (مانند ۲۱ جنبه‌ی تائو) و M: شمار جنبه‌های «اخلاقاً بد»؛ در متن با حروف فارسی «ن» و «م» آمده‌اند.",
+}
+
+# brand-new footnotes appended to the slide's footnote block
+NEW_FNS = {
+    1: [
+        "۳ dennis.mueller3@rwth-aachen.de: رایانامه‌ی نویسنده.",
+        "۴ Springer Nature Switzerland AG: نام کامل ناشر (انتشارات اشپرینگر نیچر سوئیس آگ).",
+        "۵ https://doi.org/10.1007/978-3-031-58683-5_5: نشانی دیجیتال (DOI) مقاله.",
+    ],
+    8: [
+        "۳ EiM (Ethics in Mathematics): مخفف انگلیسی «اخلاق در ریاضیات».",
+    ],
+    12: [
+        "۳ CUEIMS (Cambridge University Ethics in Mathematics Society): انجمن اخلاق در ریاضیات دانشگاه کمبریج.",
+        "۴ CUEiMP (Cambridge University Ethics in Mathematics Project): پروژه‌ی اخلاق در ریاضیات دانشگاه کمبریج.",
+    ],
+    14: [
+        "۳ N: شمار جنبه‌های «ریاضیاتی خوب»؛ در متن با حرف فارسی «ن» نشان داده شده است.",
+    ],
+    20: [
+        "۳ CUEiMS (Cambridge University Ethics in Mathematics Seminar): سمینار اخلاق در ریاضیات دانشگاه کمبریج.",
+    ],
+}
+
+
+def clean_for_word(slide_no, html):
+    """Move every English word out of the Persian body and into a footnote."""
+    for sl, old, new in BODY_EDITS:
+        if sl != slide_no:
+            continue
+        if old not in html:
+            raise SystemExit(f"slide {slide_no}: pattern not found -> {old[:40]!r}")
+        html = html.replace(old, new)
+
+    for (sl, old), new in FN_REWRITES.items():
+        if sl != slide_no:
+            continue
+        if old not in html:
+            raise SystemExit(f"slide {slide_no}: footnote not found -> {old[:40]!r}")
+        html = html.replace(old, new)
+
+    extra = NEW_FNS.get(slide_no)
+    if extra:
+        fns = "".join(f'<p class="fn">{t}</p>' for t in extra)
+        if '<div class="foot">' in html:
+            i = html.rindex("</div>")
+            html = html[:i] + fns + html[i:]
+        else:
+            html = html + f'<div class="foot">{fns}</div>'
+    return html
+
+
 # --------------------------------------------------------------------------
 # 1. parse the slide HTML
 # --------------------------------------------------------------------------
@@ -212,7 +306,7 @@ def emit_inline(paragraph, inner_html, fq, size=12, base_bold=False):
 
 
 for si, slide_html in enumerate(FA, 1):
-    blocks, foot_items = split_blocks(slide_html)
+    blocks, foot_items = split_blocks(clean_for_word(si, slide_html))
     fq = foot_queue(si, blocks, foot_items)
 
     for bi, (kind, inner) in enumerate(blocks):
